@@ -1,8 +1,7 @@
 # Licences and attribution
 
 ## This repository
-All code, scripts, workflows, presets, the example adventure and the docs written for this repository: **MIT** (see `LICENSE`).
-`sillytavern/extensions/VoiceCast` is also published separately as [sillytavern-voicecast](https://github.com/fichcedr2510/sillytavern-voicecast) (AGPL-3.0 there); the same author offers the copy in this repository under MIT.
+All code, scripts, workflows, presets, the example adventure, the docs written for this repository, and `sillytavern/extensions/VoiceCast`: **MIT** (see `LICENSE`).
 
 ## Third-party software and models (downloaded by the installer from the original publishers, never rehosted)
 

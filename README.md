@@ -70,8 +70,9 @@ comfyui/          scene workflows for SillyTavern (fast + quality)
 ```
 
 ## Related projects
-- [sillytavern-voicecast](https://github.com/fichcedr2510/sillytavern-voicecast): VoiceCast as a standalone extension plus a tiny proxy for the xAI (Grok) TTS API. This repo ships a copy of the extension; for the cloud voice, use that proxy (`GROK_VOICE_OPTIONAL.md`).
+- VoiceCast (per-speaker voices) ships in this repository under `sillytavern/extensions/VoiceCast`. Optional cloud voice: `GROK_VOICE_OPTIONAL.md`.
 - [comfyui-agent-bridge](https://github.com/fichcedr2510/comfyui-agent-bridge): an MCP server that lets a local LLM agent drive ComfyUI on a single GPU by taking turns with the LLM for VRAM. Use it when an agent, not SillyTavern, should generate images.
+- [ace-step-ui-extras](https://github.com/fichcedr2510/ace-step-ui-extras): a tested patch series and preset pack for the ACE-Step UI.
 
 ## Notes
 - Everything installs with normal, publisher-supported models and licences (`LICENSES.md`). No model weights, voices or avatars are redistributed here.
