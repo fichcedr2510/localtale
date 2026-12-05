@@ -3,8 +3,9 @@ MIT License
 Copyright (c) 2026 the LocalTale contributors
 
 Applies to the code, ComfyUI workflow files, scripts, presets, the example adventure
-and the documentation in this repository. Third-party software and models are
-not included and keep their own licences (see LICENSES.md and MODELS.md).
+and the documentation in this repository, except `grok-tts-proxy/` which is licensed
+under AGPL-3.0 (see grok-tts-proxy/LICENSE and LICENSES.md). Third-party software
+and models are not included and keep their own licences (see LICENSES.md and MODELS.md).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

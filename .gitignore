@@ -13,3 +13,9 @@ logs/
 voices/
 __pycache__/
 node_modules/
+
+# never commit keys, env files, or the proxy cost meter
+xai_key.txt
+usage.json
+.env
+.env.*

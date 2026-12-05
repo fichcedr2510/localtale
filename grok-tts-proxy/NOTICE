@@ -1,0 +1,10 @@
+grok-tts-proxy is licensed under the GNU Affero General Public License
+version 3 (AGPL-3.0). See LICENSE in this folder. It is not licensed
+under the MIT license that covers the rest of LocalTale.
+
+This proxy was originally published as part of the standalone
+sillytavern-voicecast project under AGPL-3.0. That repository has been
+retired; the proxy now lives here with the same licence.
+
+If you run or distribute a modified version of this proxy as a network
+service, AGPL-3.0 requires you to offer the corresponding source.

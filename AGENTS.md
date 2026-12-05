@@ -42,7 +42,7 @@ The installer is Windows-only. Reproduce its steps with the values from `install
 6. Ask the user to press Ctrl+F5 in SillyTavern, import `sillytavern/example_card/Lantern_Vale_Adventure.json` and send one message.
 
 ## Optional cloud voice
-Only if the user asks: see `GROK_VOICE_OPTIONAL.md`. It costs money and sends reply text to xAI. The default voice is local. LocalTale does not bundle a Grok TTS proxy; follow that doc if the user wants the optional cloud path.
+Only if the user asks: see `GROK_VOICE_OPTIONAL.md`. It costs money and sends reply text to xAI. The default voice is local. The proxy lives in `grok-tts-proxy/` (AGPL-3.0). Start it with `XAI_API_KEY` set in the environment (`cd grok-tts-proxy && ./start.sh` or `start.bat`). Never write the key into a file, and do not start the proxy unless the user asks and has a key.
 
 ## Final report
 ```

@@ -66,11 +66,12 @@ installer/        lt_install.ps1 + lt_components.json (pinned versions, sha256, 
 local_stack/      start/stop scripts, local TTS bridge, image swap proxy, KoboldCpp profile templates, voice map
 sillytavern/      extensions (VoiceCast, CallMode, SceneView, UIBar, SttRouter), presets, Quick Reply set, example adventure
 comfyui/          scene workflows for SillyTavern (fast + quality)
+grok-tts-proxy/   optional xAI Grok Voice proxy (AGPL-3.0; see GROK_VOICE_OPTIONAL.md)
 *.md              README, START_HERE, AGENTS, FEATURES, MODELS, LICENSES, VRAM_BUDGET, MOBILE, SAMPLER_PRESETS ...
 ```
 
 ## Related projects
-- VoiceCast (per-speaker voices) ships in this repository under `sillytavern/extensions/VoiceCast`. Optional cloud voice: `GROK_VOICE_OPTIONAL.md`.
+- VoiceCast (per-speaker voices) ships in this repository under `sillytavern/extensions/VoiceCast`. Optional cloud voice: the AGPL-3.0 proxy in `grok-tts-proxy/` (`GROK_VOICE_OPTIONAL.md`).
 - [comfyui-agent-bridge](https://github.com/fichcedr2510/comfyui-agent-bridge): an MCP server that lets a local LLM agent drive ComfyUI on a single GPU by taking turns with the LLM for VRAM. Use it when an agent, not SillyTavern, should generate images.
 - [ace-step-ui-extras](https://github.com/fichcedr2510/ace-step-ui-extras): a tested patch series and preset pack for the ACE-Step UI.
 

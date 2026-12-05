@@ -1,7 +1,9 @@
 # Licences and attribution
 
 ## This repository
-All code, scripts, workflows, presets, the example adventure, the docs written for this repository, and `sillytavern/extensions/VoiceCast`: **MIT** (see `LICENSE`).
+All code, scripts, workflows, presets, the example adventure, the docs written for this repository, and `sillytavern/extensions/VoiceCast`: **MIT** (see `LICENSE`), with one exception:
+
+- `grok-tts-proxy/`: **AGPL-3.0** (see `grok-tts-proxy/LICENSE` and `grok-tts-proxy/NOTICE`). This optional proxy was originally published in the standalone VoiceCast repository under AGPL-3.0. AGPL-3.0 is copyleft and is not MIT; the rest of LocalTale stays MIT. If you run or distribute a modified version of this proxy as a network service, you must offer the corresponding source under AGPL-3.0.
 
 ## Third-party software and models (downloaded by the installer from the original publishers, never rehosted)
 
