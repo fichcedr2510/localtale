@@ -1,0 +1,230 @@
+/* UI Bar — slim, plain dark mode. Groups Quick Replies; enlarges mic / call / send. */
+
+body.uibar-on {
+  --uibar-bg: rgba(255, 255, 255, 0.035);
+  --uibar-bg-btn: rgba(255, 255, 255, 0.07);
+  --uibar-bg-btn-hover: rgba(255, 255, 255, 0.12);
+  --uibar-border: rgba(255, 255, 255, 0.11);
+  --uibar-text: #e8e8ea;
+  --uibar-muted: rgba(255, 255, 255, 0.42);
+  --uibar-accent: rgba(180, 196, 210, 0.85);
+}
+
+/* ----- Quick Reply bar: stacked dark panels ----- */
+body.uibar-on #qr--bar,
+body.uibar-on #send_form #qr--bar {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  opacity: 1 !important;
+  padding: 4px 6px 6px !important;
+  box-sizing: border-box;
+  overflow: visible !important;
+  --qr--color: transparent !important;
+}
+
+body.uibar-on #qr--bar > .uibar-group,
+body.uibar-on #send_form #qr--bar > .uibar-group {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  align-content: flex-start !important;
+  gap: 6px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 8px 10px 8px !important;
+  border-radius: 10px;
+  border: 1px solid var(--uibar-border);
+  background: var(--uibar-bg);
+  position: relative;
+  /* kill colorful QR set backgrounds */
+  background-image: none !important;
+}
+
+body.uibar-on #qr--bar > .uibar-group[data-label]:not([data-label=""])::before {
+  content: attr(data-label);
+  flex: 1 0 100%;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uibar-muted);
+  line-height: 1;
+  margin: 0 0 2px 2px;
+  pointer-events: none;
+}
+
+/* Relevance order: utilities and the big action row first, most-used groups closest to the input. */
+body.uibar-on #qr--bar > .uibar-g1 { order: 1; }
+body.uibar-on #qr--bar > .uibar-g4 { order: 2; }
+body.uibar-on #qr--bar > .uibar-g5 { order: 3; }
+body.uibar-on #qr--bar > .uibar-g2 { order: 4; }
+body.uibar-on #qr--bar > .uibar-g3 { order: 5; }
+body.uibar-on #qr--bar > .uibar-other { order: 6; }
+body.uibar-on #qr--bar > #qr--popoutTrigger { order: 7; }
+
+/* Buttons: monochrome, larger, wrap cleanly */
+body.uibar-on #qr--bar .uibar-group .qr--button,
+body.uibar-on #send_form #qr--bar .uibar-group .qr--button {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 36px !important;
+  height: auto !important;
+  padding: 6px 11px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--uibar-border) !important;
+  background: var(--uibar-bg-btn) !important;
+  background-image: none !important;
+  color: var(--uibar-text) !important;
+  font-size: 13.5px !important;
+  font-weight: 500;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+body.uibar-on #qr--bar .uibar-group .qr--button::before,
+body.uibar-on #qr--bar .uibar-group.qr--color .qr--button::before,
+body.uibar-on #qr--bar .uibar-group.qr--color::before,
+body.uibar-on #qr--bar .uibar-group.qr--color::after {
+  display: none !important;
+  background: none !important;
+}
+
+body.uibar-on #qr--bar .uibar-group .qr--button:hover {
+  background: var(--uibar-bg-btn-hover) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #fff !important;
+}
+
+/* Utility groups slightly tighter; most-used groups slightly larger */
+body.uibar-on #qr--bar .uibar-g1 .qr--button,
+body.uibar-on #qr--bar .uibar-g5 .qr--button {
+  min-height: 34px !important;
+  padding: 5px 10px !important;
+  font-size: 12.5px !important;
+}
+body.uibar-on #qr--bar .uibar-g2 .qr--button,
+body.uibar-on #qr--bar .uibar-g3 .qr--button {
+  min-height: 40px !important;
+  padding: 7px 13px !important;
+  font-size: 14px !important;
+}
+body.uibar-on #qr--bar .uibar-g4 .qr--button {
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+  font-size: 13.5px !important;
+}
+
+/* Active / on toggles: one muted accent, not a colorful fill */
+body.uibar-on #qr--bar .qr--button.lt_imggen_on,
+body.uibar-on #qr--bar .qr--button[class*="_on"],
+body.uibar-on #qr--bar .qr--button.qr--active,
+body.uibar-on #qr--bar .qr--button.active {
+  border-color: var(--uibar-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--uibar-accent) !important;
+  color: #fff !important;
+}
+
+/* ----- Send cluster: mic, call, send on the right, 44px ----- */
+body.uibar-on #rightSendForm.uibar-send-cluster,
+body.uibar-on #rightSendForm {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  padding-right: 4px !important;
+}
+
+body.uibar-on #rightSendForm #microphone_button,
+body.uibar-on #rightSendForm #cm_btn,
+body.uibar-on #rightSendForm #send_but {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--uibar-border) !important;
+  background: var(--uibar-bg-btn) !important;
+  color: var(--uibar-text) !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  opacity: 1 !important;
+  cursor: pointer;
+  flex: 0 0 44px !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.uibar-on #rightSendForm #microphone_button { order: 40; }
+body.uibar-on #rightSendForm #cm_btn { order: 41; }
+body.uibar-on #rightSendForm #send_but { order: 42; }
+
+body.uibar-on #rightSendForm #microphone_button:hover,
+body.uibar-on #rightSendForm #cm_btn:hover,
+body.uibar-on #rightSendForm #send_but:hover {
+  background: var(--uibar-bg-btn-hover) !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+body.uibar-on #rightSendForm #cm_btn.cm_on,
+body.uibar-on #rightSendForm #microphone_button.recording,
+body.uibar-on #rightSendForm #microphone_button.speech-toggle.on,
+body.uibar-on #rightSendForm #microphone_button.active {
+  border-color: var(--uibar-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--uibar-accent) !important;
+  outline: none !important;
+}
+
+/* Keep continue/stop/impersonate from stretching the cluster */
+body.uibar-on #rightSendForm > #mes_continue,
+body.uibar-on #rightSendForm > #mes_impersonate,
+body.uibar-on #rightSendForm > #mes_stop,
+body.uibar-on #rightSendForm > .stscript_btn {
+  order: 20;
+}
+
+/* Narrow screens: groups still wrap; send cluster stays in one row on the right */
+@media (max-width: 700px) {
+  body.uibar-on #qr--bar > .uibar-group {
+    padding: 6px 7px !important;
+    gap: 5px !important;
+  }
+  body.uibar-on #qr--bar .uibar-group .qr--button {
+    min-height: 36px !important;
+    font-size: 13px !important;
+    padding: 6px 10px !important;
+  }
+  body.uibar-on #rightSendForm #microphone_button,
+  body.uibar-on #rightSendForm #cm_btn,
+  body.uibar-on #rightSendForm #send_but {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    max-width: 42px !important;
+    max-height: 42px !important;
+    flex-basis: 42px !important;
+  }
+}

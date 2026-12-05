@@ -1,0 +1,13 @@
+/* SceneView: dock on the right on wide screens, below the chat on narrow ones. */
+#lt_panel { position: fixed; top: 48px; right: 8px; width: min(34vw, 460px); max-height: calc(100vh - 140px);
+  display: flex; flex-direction: column; gap: 6px; z-index: 30; padding: 6px; border-radius: 10px;
+  background: rgba(15, 15, 20, .86); border: 1px solid rgba(255, 255, 255, .12); }
+#lt_panel.lt_collapsed { width: auto; }
+#lt_panel.lt_collapsed #lt_img, #lt_panel.lt_collapsed #lt_gen, #lt_panel.lt_collapsed label { display: none; }
+#lt_img { overflow: auto; text-align: center; }
+#lt_img img { max-width: 100%; max-height: calc(100vh - 220px); border-radius: 8px; }
+#lt_img .lt_empty { opacity: .6; font-size: .9em; }
+#lt_bar { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+#lt_bar button { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .08); color: inherit; cursor: pointer; }
+#lt_bar button:disabled { opacity: .5; cursor: progress; }
+@media (max-width: 1000px) { #lt_panel { position: static; width: auto; max-height: none; margin: 6px; } }

@@ -1,0 +1,10 @@
+{
+  "display_name": "SceneView (scene image beside the chat)",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "LocalTale contributors",
+  "version": "1.0.0"
+}

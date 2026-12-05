@@ -1,0 +1,15 @@
+# never commit these
+*.local.txt
+*.safetensors
+*.gguf
+*.pt
+*.wav
+*.mp3
+*.mp4
+config.json
+lt_config.json
+lt_state.json
+logs/
+voices/
+__pycache__/
+node_modules/

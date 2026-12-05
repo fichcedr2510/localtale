@@ -1,0 +1,267 @@
+{
+ "schema": "lt-components/1",
+ "pack_version": "1.0.0",
+ "checked_at": "2026-11-23",
+ "_note": "All downloads come from the original publishers. sha256 values were read from Hugging Face LFS metadata or GitHub release digests. A mismatch stops the step.",
+ "tools": {
+  "git": {
+   "winget": "Git.Git",
+   "check": "git --version",
+   "license": "GPL-2.0",
+   "url": "https://git-scm.com"
+  },
+  "node": {
+   "winget": "OpenJS.NodeJS.LTS",
+   "check": "node --version",
+   "min": "20.0.0",
+   "license": "MIT",
+   "url": "https://nodejs.org"
+  },
+  "7zip": {
+   "winget": "7zip.7zip",
+   "check": "7z",
+   "license": "LGPL-2.1 (+unRAR restriction)",
+   "url": "https://www.7-zip.org"
+  },
+  "ffmpeg": {
+   "winget": "Gyan.FFmpeg",
+   "check": "ffmpeg -version",
+   "optional": true,
+   "license": "GPL/LGPL builds",
+   "url": "https://ffmpeg.org",
+   "why": "MP3 streaming for voice + cutting the EARS voice kit; without it TTS falls back to WAV"
+  }
+ },
+ "apps": {
+  "uv": {
+   "version": "0.13.9",
+   "url": "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-pc-windows-msvc.zip",
+   "sha256": "edd61f7f5728a56cc62455386661860bdfc7bab65872f39b0c25bdcc1d8e1beb",
+   "license": "MIT / Apache-2.0",
+   "home": "https://github.com/astral-sh/uv",
+   "why": "creates the Python 3.11 environment for Chatterbox"
+  },
+  "sillytavern": {
+   "version": "1.19.0",
+   "git": "https://github.com/SillyTavern/SillyTavern.git",
+   "ref": "1.19.0",
+   "tested": false,
+   "license": "AGPL-3.0",
+   "home": "https://github.com/SillyTavern/SillyTavern"
+  },
+  "koboldcpp": {
+   "version": "1.122.1",
+   "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.122.1/koboldcpp.exe",
+   "sha256": "c0955f60aac10d139cfdb3ffbd73ad5c7045bfff32656b4a971363d08ff31289",
+   "url_nocuda": "https://github.com/LostRuins/koboldcpp/releases/download/v1.122.1/koboldcpp-nocuda.exe",
+   "sha256_nocuda": "c314724e02b310c4db066a8dade8890a1628bc4b65aa9c2b658309219ca7a779",
+   "tested": true,
+   "license": "AGPL-3.0",
+   "home": "https://github.com/LostRuins/koboldcpp"
+  },
+  "comfyui": {
+   "version": "0.46.0",
+   "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.46.0/ComfyUI_windows_portable_nvidia.7z",
+   "sha256": "6a5255c7ec01fdc54bdbd8e4507073cf6acda2fbeea74ae1829a50681af5fac6",
+   "tested": false,
+   "license": "GPL-3.0",
+   "home": "https://github.com/Comfy-Org/ComfyUI",
+   "note": "current official portable build"
+  },
+  "st_extensions": [
+   {
+    "name": "SillyTavern-MemoryBooks",
+    "git": "https://github.com/aikohanasaki/SillyTavern-MemoryBooks.git",
+    "commit": "5a79f6672a5fdb1172c550131f8174470aac4048",
+    "why": "summaries for long chats"
+   },
+   {
+    "name": "Extension-Objective",
+    "git": "https://github.com/SillyTavern/Extension-Objective.git",
+    "commit": "c04a263e2007231f13b8f17d4adcb1aa2a5b75f8",
+    "why": "goals and tasks"
+   },
+   {
+    "name": "GuidedGenerations-Extension",
+    "git": "https://github.com/Samueras/GuidedGenerations-Extension.git",
+    "commit": "64456d429bb67fd7a3f49e0bc4d88a7be53b51fb",
+    "why": "steer the next reply"
+   },
+   {
+    "name": "Extension-Speech-Recognition",
+    "git": "https://github.com/SillyTavern/Extension-Speech-Recognition.git",
+    "commit": "23658112ac5641efcf9576a2b1d7c3034c4a1506",
+    "why": "voice input (KoboldCpp Whisper provider)"
+   }
+  ],
+  "chatterbox": {
+   "python": "3.11",
+   "torch": "2.9.0",
+   "torchaudio": "2.9.0",
+   "torch_index": "https://download.pytorch.org/whl/cu128",
+   "package": "chatterbox-tts==0.1.6",
+   "deps": [
+    "numpy>=1.24,<1.26",
+    "librosa==0.11.0",
+    "s3tokenizer",
+    "transformers==4.46.3",
+    "diffusers==0.29.0",
+    "resemble-perth==1.0.1",
+    "conformer==0.3.2",
+    "safetensors==0.5.3",
+    "spacy-pkuseg",
+    "pykakasi==2.3.0",
+    "pyloudnorm",
+    "omegaconf",
+    "huggingface_hub"
+   ],
+   "note": "same versions as the reference environment (torch 2.9.0+cu128, chatterbox-tts 0.1.6 installed without its torch 2.6 pin, which has no RTX 50 support)",
+   "license": "MIT",
+   "home": "https://github.com/resemble-ai/chatterbox",
+   "repo": "ResembleAI/chatterbox",
+   "rev": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+   "files": [
+    {
+     "f": "ve.pt",
+     "sha256": "4b16d836bc598509860f6fa068165a8bb5e9ac84f05582dfcf278a5a372879f1"
+    },
+    {
+     "f": "t3_mtl23ls_v3.safetensors",
+     "sha256": "5abca8321ede76f8e61f1cc0d19aea6c946b28871017ce8726f8a69203f05953"
+    },
+    {
+     "f": "s3gen.pt",
+     "sha256": "9b9ff07e60b20c136e2b1b3d7563a24604e8d2c4c267888d1ee929dd0151d2a3"
+    },
+    {
+     "f": "conds.pt",
+     "sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+    },
+    {
+     "f": "grapheme_mtl_merged_expanded_v1.json",
+     "sha256": null,
+     "size": 69989
+    },
+    {
+     "f": "Cangjie5_TC.json",
+     "sha256": null,
+     "size": 1920163
+    }
+   ]
+  }
+ },
+ "models": {
+  "whisper_small": {
+   "file": "ggml-small-q5_1.bin",
+   "repo": "ggerganov/whisper.cpp",
+   "rev": "5359861c739e955e79d9a303bcbc70fb988958b1",
+   "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+   "size": 190085487,
+   "license": "MIT",
+   "tested": true,
+   "dir": "models/whisper"
+  },
+  "whisper_base": {
+   "file": "ggml-base-q5_1.bin",
+   "repo": "ggerganov/whisper.cpp",
+   "rev": "5359861c739e955e79d9a303bcbc70fb988958b1",
+   "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+   "size": 59707625,
+   "license": "MIT",
+   "tested": false,
+   "dir": "models/whisper"
+  },
+  "llm_12b": {
+   "file": "gemma-4-12b-it-qat-q4_0.gguf",
+   "repo": "google/gemma-4-12B-it-qat-q4_0-gguf",
+   "rev": "29d097773436b69ff9feafd636ab4cf873786537",
+   "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+   "size": 6975879296,
+   "license": "Apache-2.0",
+   "tested": false,
+   "dir": "models/llm"
+  },
+  "llm_e4b": {
+   "file": "gemma-4-E4B_q4_0-it.gguf",
+   "repo": "google/gemma-4-E4B-it-qat-q4_0-gguf",
+   "rev": "4b4a2c1d584be7264f87aac328a1bc739ce81b6c",
+   "sha256": "676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee",
+   "size": 5154941280,
+   "license": "Apache-2.0",
+   "tested": false,
+   "dir": "models/llm"
+  },
+  "sdxl_base": {
+   "file": "sd_xl_base_1.0.safetensors",
+   "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+   "rev": "462165984030d82259a11f4367a4eed129e94a7b",
+   "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+   "size": 6938078334,
+   "license": "CreativeML OpenRAIL++-M",
+   "tested": false,
+   "dir": "comfy/checkpoints"
+  },
+  "sdxl_lightning_lora": {
+   "file": "sdxl_lightning_4step_lora.safetensors",
+   "repo": "ByteDance/SDXL-Lightning",
+   "rev": "c9a24f48e1c025556787b0c58dd67a091ece2e44",
+   "sha256": "bf56cf2657efb15e465d81402ed481d1e11c4677e4bcce1bc11fe71ad8506b79",
+   "size": 393854592,
+   "license": "CreativeML OpenRAIL++-M",
+   "tested": false,
+   "dir": "comfy/loras"
+  }
+ },
+ "profiles": {
+  "p24": {
+   "min_vram_gb": 20,
+   "llm": "12b",
+   "ctx": 65536,
+   "whisper": "whisper_small",
+   "tts_device": "cuda",
+   "images": true,
+   "swap_threshold_gb": 9,
+   "label": "24 GB+: everything, images mostly without unloading the LLM"
+  },
+  "p16": {
+   "min_vram_gb": 15,
+   "llm": "12b",
+   "ctx": 65536,
+   "whisper": "whisper_small",
+   "tts_device": "cuda",
+   "images": true,
+   "swap_threshold_gb": 9,
+   "tested": true,
+   "label": "16 GB (tested): full experience; LLM is unloaded for each image (~50 s per image)"
+  },
+  "p12": {
+   "min_vram_gb": 11,
+   "llm": "e4b",
+   "ctx": 32768,
+   "whisper": "whisper_small",
+   "tts_device": "cuda",
+   "images": true,
+   "swap_threshold_gb": 9,
+   "label": "12 GB: smaller LLM (Gemma 4 E4B), 32k context, images with LLM swap"
+  },
+  "p8": {
+   "min_vram_gb": 7,
+   "llm": "e4b",
+   "ctx": 16384,
+   "whisper": "whisper_base",
+   "tts_device": "cpu",
+   "images": false,
+   "label": "8 GB: text + voice (voice on CPU, slower), no images"
+  },
+  "cpu": {
+   "min_vram_gb": 0,
+   "llm": "e4b",
+   "ctx": 8192,
+   "whisper": "whisper_base",
+   "tts_device": "cpu",
+   "images": false,
+   "kobold": "nocuda",
+   "label": "no NVIDIA GPU: text + slow voice only (untested)"
+  }
+ }
+}

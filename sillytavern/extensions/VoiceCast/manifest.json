@@ -1,0 +1,12 @@
+{
+  "display_name": "VoiceCast (per-speaker voices)",
+  "loading_order": 130,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "LocalTale contributors",
+  "version": "1.0.0",
+  "homePage": "https://github.com/fichcedr2510/sillytavern-voicecast",
+  "auto_update": false
+}

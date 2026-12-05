@@ -1,0 +1,11 @@
+{
+  "display_name": "Call Mode (phone voice)",
+  "loading_order": 160,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "LocalTale contributors",
+  "version": "1.3.0",
+  "homePage": ""
+}

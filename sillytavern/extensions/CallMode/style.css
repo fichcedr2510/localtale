@@ -1,0 +1,151 @@
+/* callmode 2026-10-31: docked call panel (under SceneView image), not fullscreen */
+
+#cm_btn {
+  flex: 0 0 auto; min-width: 44px; min-height: 40px; margin: 0 4px;
+  border-radius: 10px; border: 1px solid rgba(255,255,255,.18);
+  background: rgba(40,40,48,.95); color: #eee; font-size: 18px;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+#cm_btn.cm_on { outline: 2px solid rgba(80,200,120,.8); }
+
+/* Host inside #lt_panel: flex item under #lt_img */
+#lt_panel #cm_dock {
+  flex: 0 0 auto;
+  max-height: 48%;
+  min-height: 160px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,.12);
+  background: rgba(12,12,18,.98);
+  color: #f2f2f2;
+  z-index: 35;
+  box-sizing: border-box;
+}
+#lt_panel.cm_call_active #lt_img {
+  flex: 1 1 0 !important;
+  min-height: 80px !important;
+  max-height: none !important;
+}
+
+/* Fallback when SceneView panel absent: right docked, does not cover chat */
+#cm_dock.cm_fallback {
+  position: fixed;
+  z-index: 45;
+  right: 8px;
+  bottom: 72px;
+  width: min(420px, 42vw);
+  max-height: min(52vh, 520px);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 8px 28px rgba(0,0,0,.45);
+}
+
+#cm_dock .cm_head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px 4px; flex: 0 0 auto;
+}
+#cm_dock .cm_av {
+  width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+  background: #1a1a22; border: 1px solid rgba(255,255,255,.12); flex: 0 0 auto;
+}
+#cm_dock .cm_meta { flex: 1 1 auto; min-width: 0; }
+#cm_dock .cm_name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#cm_dock .cm_status { font-size: 12px; opacity: .75; min-height: 1.2em; }
+#cm_dock .cm_timer { font-variant-numeric: tabular-nums; font-size: 11px; opacity: .55; }
+#cm_dock .cm_x {
+  width: 36px; height: 36px; border: 0; border-radius: 10px;
+  background: rgba(255,255,255,.08); color: #fff; font-size: 16px; cursor: pointer;
+  flex: 0 0 auto;
+}
+
+#cm_dock .cm_ring_row {
+  display: flex; align-items: center; gap: 10px; padding: 4px 12px 8px;
+}
+#cm_dock .cm_ring {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid rgba(80,180,255,.25); flex: 0 0 auto;
+  transition: box-shadow .08s, border-color .08s, background .08s;
+}
+#cm_dock .cm_ring.cm_hot {
+  border-color: rgba(80,200,120,.9);
+  background: rgba(80,200,120,.35);
+  box-shadow: 0 0 0 4px rgba(80,200,120,.15);
+}
+#cm_dock .cm_hint { font-size: 11px; opacity: .55; }
+
+#cm_dock .cm_controls {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 8px; flex: 0 0 auto;
+}
+#cm_dock .cm_controls button {
+  min-height: 40px; min-width: 56px; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.14); background: rgba(28,28,36,.95);
+  color: #eee; font-size: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+#cm_dock .cm_controls button.cm_hang { background: #a12828; border-color: #c44; font-weight: 700; }
+#cm_dock .cm_controls button.cm_active { outline: 2px solid rgba(214,51,132,.75); }
+
+#cm_dock .cm_hold {
+  margin: 0 10px 8px; min-height: 48px; border-radius: 12px;
+  border: 1px dashed rgba(255,255,255,.25); background: rgba(255,255,255,.04);
+  color: #ddd; font-size: 13px; display: none; align-items: center; justify-content: center;
+  touch-action: none; flex: 0 0 auto;
+}
+#cm_dock .cm_hold.cm_show { display: flex; }
+#cm_dock .cm_hold.cm_down { background: rgba(80,180,255,.2); border-style: solid; }
+
+#cm_dock .cm_settings {
+  flex: 1 1 auto; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch;
+  padding: 0 10px 10px; border-top: 1px solid rgba(255,255,255,.08);
+  display: none;
+}
+#cm_dock .cm_settings.cm_open { display: block; }
+#cm_dock .cm_settings h4 { margin: 10px 0 6px; font-size: 13px; }
+#cm_dock .cm_settings label { display: block; margin: 10px 0 2px; font-size: 12px; opacity: .9; }
+#cm_dock .cm_settings input[type=range] { width: 100%; }
+#cm_dock .cm_settings .cm_val { font-variant-numeric: tabular-nums; opacity: .7; margin-left: 6px; }
+#cm_dock .cm_settings .cm_row { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 12px; }
+#cm_dock .cm_settings select { width: 100%; min-height: 36px; background: #1a1a22; color: #eee; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; }
+
+/* Narrow / touch: bottom-docked, scrollable */
+@media (max-width: 900px), (pointer: coarse) and (max-width: 1200px) {
+  #lt_panel #cm_dock {
+    max-height: 55%;
+  }
+  #cm_dock.cm_fallback {
+    left: 0; right: 0; bottom: 0; width: 100%;
+    max-height: min(55vh, 55dvh);
+    border-radius: 14px 14px 0 0;
+    margin: 0;
+  }
+  #cm_dock .cm_controls button { min-height: 44px; font-size: 13px; }
+}
+
+/* 2026-11-01: call dock must never cover SceneView bar (volume, TTS pause/stop) */
+#lt_panel #cm_dock { position: relative !important; z-index: 1 !important; max-height: 42% !important; }
+#lt_panel.cm_call_active #lt_bar,
+#lt_panel.cm_call_active #lt_bar * { position: relative; z-index: 50 !important; pointer-events: auto !important; }
+#lt_panel.cm_call_active #lt_bar { opacity: 1 !important; flex: 0 0 auto !important; }
+
+
+/* 2026-11-15: big tap-to-interrupt area, only while the AI thinks/speaks */
+#cm_dock .cm_interrupt {
+  display: none;
+  margin: 0 10px 8px; min-height: 72px; width: calc(100% - 20px);
+  border-radius: 14px; border: 2px solid rgba(255,190,70,.75);
+  background: rgba(255,170,40,.16); color: #ffe2a8;
+  font-size: 18px; font-weight: 700; line-height: 1.2;
+  flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  cursor: pointer; flex: 0 0 auto;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+#cm_dock .cm_interrupt small { font-size: 11px; font-weight: 400; opacity: .75; }
+#cm_dock.cm_busy .cm_interrupt { display: flex; }
+#cm_dock .cm_interrupt:active { background: rgba(255,170,40,.35); }
+@media (max-width: 900px), (pointer: coarse) and (max-width: 1200px) {
+  #cm_dock .cm_interrupt { min-height: 84px; font-size: 20px; }
+}
+#cm_dock.cm_busy .cm_ring_row { display: none; }
+#lt_panel #cm_dock.cm_busy, #cm_dock.cm_fallback.cm_busy { overflow-y: auto !important; -webkit-overflow-scrolling: touch; }

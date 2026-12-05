@@ -1,0 +1,27 @@
+{
+  "_info": "LocalTale voice map. Voice id (what SillyTavern/VoiceCast sends) -> reference wav in <install>\\voices (or voices\\own). Read on every request; edit freely, no restart needed. No ref or missing file -> Chatterbox built-in default voice. Own voices: put a clean 8-15 s wav (one speaker who agreed to it, no music) into voices\\own and write its file name into ref (English) or ref_de (German). Never clone real performers without their written permission.",
+  "default": "eve",
+  "default_de": "eve",
+  "de_source": "ref_de",
+  "default_male_en": "leo",
+  "exaggeration": 0.8,
+  "cfg_weight": 0.25,
+  "temperature": 0.85,
+  "cfg_weight_de": 0,
+  "exaggeration_de": 0.5,
+  "pause_ms": { "sentence_ms": 850, "comma_ms": 360, "ellipsis_ms": 1000 },
+  "voices": {
+    "eve": { "_use": "narrator", "exaggeration": 0.55, "cfg_weight": 0.3 },
+    "carina": { "_use": "bright" },
+    "celeste": { "_use": "warm, composed", "exaggeration": 0.7 },
+    "iris": { "_use": "gentle" },
+    "aurora": { "_use": "playful, lively" },
+    "ara": { "_use": "dreamy" },
+    "liora": { "_use": "soft", "exaggeration": 0.5 },
+    "luna": { "_use": "calm" },
+    "leo": { "_use": "male, calm" },
+    "rex": { "_use": "male, strong" },
+    "orion": { "_use": "male, deep" },
+    "atlas": { "_use": "male, steady" }
+  }
+}

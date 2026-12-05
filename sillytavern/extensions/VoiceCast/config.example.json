@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "profile": "default",
+  "overrides": { "manualOverridesNarrator": false },
+  "voices": {
+    "Alice": "eve",
+    "Bob": "rex",
+    "Captain Mira": "ara"
+  }
+}

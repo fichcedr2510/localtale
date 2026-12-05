@@ -1,0 +1,9 @@
+{
+  "display_name": "STT Router (local Whisper / optional Grok STT)",
+  "loading_order": 120,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "author": "LocalTale",
+  "version": "1.1.0"
+}

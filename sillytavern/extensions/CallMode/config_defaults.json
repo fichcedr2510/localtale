@@ -1,0 +1,18 @@
+{
+  "silenceMs": 800,
+  "sensitivity": 0.45,
+  "holdToTalk": false,
+  "halfDuplex": true,
+  "minFirstChars": 24,
+  "hardFlushChars": 56,
+  "fillersEnabled": true,
+  "fillerDelayMs": 600,
+  "dryRun": false,
+  "lang": "de",
+  "echoCancellation": false,
+  "noiseSuppression": false,
+  "autoGainControl": false,
+  "deviceId": "",
+  "minSpeechMs": 400,
+  "preRollMs": 300
+}
